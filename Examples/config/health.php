@@ -115,9 +115,9 @@ return [
     // |---------------------------------------------------------------------------------------------------------------|
 	// | 12. graylog                   - Graylog server check                                                          |
 	// |      (string) host            - Server host graylog                                                           |
-	// |      (string|null) port       - Connection port (Default: 12201)                                              |
+	// |      (int) port               - Graylog API port, not the GELF input (Default: 9000)                          |
 	// |      (bool) https             - Enable https protocol (Default: false)                                        |
-	// |      (string) channel         - Log channel                                                                   |
+	// |      (string) channel         - Log channel, GELF host and port are set in logging.php (Default: gelf)        |
 	// |      (string) source          - Graylog source                                                                |
 	// |      (int) timeout            - Connection timeout (Default: 3)                                               |
 	// |---------------------------------------------------------------------------------------------------------------|
@@ -191,7 +191,7 @@ return [
 		'graylog'     => [
 			'type'    => 'graylog',
 			'host'    => '127.0.0.1',
-			'port'    => 12201,
+			'port'    => 9000,
 			'channel' => 'gelf',
 			'source'  => 'example',
 			'timeout' => 3,

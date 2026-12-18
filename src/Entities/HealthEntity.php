@@ -79,9 +79,9 @@ interface HealthEntity
     public const DEFAULT_MAIL_PORT = 25;
 
 	/**
-	 * Default Graylog port
+	 * Default Graylog API port
 	 */
-	public const DEFAULT_GRAYLOG_PORT = 12201;
+	public const DEFAULT_GRAYLOG_PORT = 9000;
 
 	/**
 	 * Default Graylog channel

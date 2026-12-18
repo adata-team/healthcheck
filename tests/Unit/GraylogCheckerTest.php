@@ -84,6 +84,27 @@ class GraylogCheckerTest extends TestCase
 		$this->assertEquals(HealthEntity::STATUS_SUCCESSFUL, $graylog->check());
 	}
 
+	/**
+	 * @covers GraylogChecker::check
+	 */
+	public function testDefaultPort()
+	{
+		$guzzleClientMock = $this->createMock(Client::class);
+		$guzzleClientMock
+			->expects($this->once())
+			->method('get')
+			->with('http://127.0.0.1:9000/api/system/lbstatus', ['timeout' => 3])
+			->willReturn(new Response(StatusCode::HTTP_OK, [], 'ALIVE'));
+
+		$graylog = new GraylogChecker($guzzleClientMock, [
+			'type'    => 'graylog',
+			'host'    => '127.0.0.1',
+			'channel' => 'gelf',
+		]);
+
+		$this->assertEquals(HealthEntity::STATUS_SUCCESSFUL, $graylog->check());
+	}
+
 	public function getData(): array
 	{
 		return [
@@ -92,7 +113,7 @@ class GraylogCheckerTest extends TestCase
 				'config'                 => [
 					'type'    => 'graylog',
 					'host'    => '127.0.0.1',
-					'port'    => 12201,
+					'port'    => 9000,
 					'channel' => 'gelf',
 					'source'  => 'example',
 					'timeout' => 3,
@@ -107,7 +128,7 @@ class GraylogCheckerTest extends TestCase
 				'config'                 => [
 					'type'    => 'graylog',
 					'host'    => '127.0.0.1',
-					'port'    => 12201,
+					'port'    => 9000,
 					'channel' => 'gelf',
 					'source'  => 'example',
 					'timeout' => 3,
@@ -122,7 +143,7 @@ class GraylogCheckerTest extends TestCase
 				'config'                 => [
 					'type'    => 'graylog',
 					'host'    => '127.0.0.1',
-					'port'    => 12201,
+					'port'    => 9000,
 					'channel' => 'gelf',
 					'source'  => 'example',
 					'timeout' => 3,
@@ -137,7 +158,7 @@ class GraylogCheckerTest extends TestCase
 				'config'                 => [
 					'type'    => 'graylog',
 					'host'    => '127.0.0.1',
-					'port'    => 12201,
+					'port'    => 9000,
 					'channel' => 'gelf',
 					'source'  => 'example',
 					'timeout' => 3,
@@ -166,7 +187,7 @@ class GraylogCheckerTest extends TestCase
 				'expected_health_status' => HealthEntity::STATUS_FAIL,
 				'config'                 => [
 					'type'    => 'graylog',
-					'port'    => 12201,
+					'port'    => 9000,
 					'channel' => 'gelf',
 					'timeout' => 3,
 				],
