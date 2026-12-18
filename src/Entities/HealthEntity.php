@@ -77,4 +77,14 @@ interface HealthEntity
      * Default Mail server port
      */
     public const DEFAULT_MAIL_PORT = 25;
+
+	/**
+	 * Default Graylog API port
+	 */
+	public const DEFAULT_GRAYLOG_PORT = 9000;
+
+	/**
+	 * Default Graylog channel
+	 */
+	public const DEFAULT_GRAYLOG_CHANNEL = 'gelf';
 }
